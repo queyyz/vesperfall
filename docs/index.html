@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VESPERFALL</title>
+<meta name="description" content="A dark-fantasy souls-like for Windows. One katana, one boss, one long duel under a giant cherry tree. Free download.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VESPERFALL">
+<meta property="og:description" content="One katana, one boss, one long duel under a giant cherry tree. Free for Windows.">
+<meta property="og:url" content="https://queyyz.github.io/vesperfall/">
+<meta property="og:image" content="https://queyyz.github.io/vesperfall/web/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e090b">
+<link rel="canonical" href="https://queyyz.github.io/vesperfall/">
+<link rel="icon" href="web/icon.png">
+<link rel="preload" as="image" href="web/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&family=Trirong:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=%E5%8F%82%E9%81%93%E6%A1%9C%E7%A4%BE%E6%B4%9E%E7%99%BD%E5%88%83%E4%B8%80%E4%BA%8C%E4%B8%89&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0709;--ink:#f8efe4;--soft:#d2c2b6;--red:#d42c10;--hot:#ff4a22;--lamp:#ffcf70;--gold:#b98a45;--line:#ffffff24;--head:Trirong,Georgia,serif;--text:Sarabun,"Segoe UI",system-ui,sans-serif;--k:"Shippori Mincho","Yu Mincho",serif;--pad:max(5vw,20px)}
+:root:lang(ja){--head:"Shippori Mincho","Yu Mincho",serif;--text:"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--text);overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h2{font:600 clamp(32px,4.6vw,62px)/1.25 var(--head);text-wrap:balance}
+h3{font:600 22px/1.4 var(--head)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;z-index:30;left:16px;top:-80px;background:#fff;color:#111;padding:10px 16px}.skip:focus{top:12px}
+.band{padding:clamp(64px,9vw,140px) var(--pad)}
+.in{max-width:1240px;margin:0 auto}
+.tate{writing-mode:vertical-rl;font:700 clamp(60px,9vw,132px)/1 var(--k);color:var(--hot)}
+.meta{font-size:15px;color:var(--soft)}
+
+/* one cut opens the page, on the same slant as the logo */
+.cut{position:fixed;inset:0;z-index:20;pointer-events:none;animation:gone 0s 1.35s forwards}
+.cut i{position:absolute;inset:0;background:var(--bg);clip-path:polygon(0 0,100% 0,100% calc(50% - 3vw + 1px),0 calc(50% + 3vw + 1px));animation:up .75s .55s cubic-bezier(.8,0,.2,1) forwards}
+.cut i+i{clip-path:polygon(0 calc(50% + 3vw),100% calc(50% - 3vw),100% 100%,0 100%);animation-name:down}
+.cut b{position:absolute;left:-5%;top:calc(50% - 2px);width:110%;height:3px;rotate:-3.43deg;background:linear-gradient(90deg,transparent,#ff6a3a,#fff 60%,#fff);box-shadow:0 0 26px 4px #ff3b16;animation:draw .45s .1s cubic-bezier(.7,0,.1,1) backwards,fade .35s .6s forwards}
+@keyframes up{to{transform:translateY(-64vh)}}@keyframes down{to{transform:translateY(64vh)}}@keyframes draw{from{clip-path:inset(-40px 100% -40px 0)}to{clip-path:inset(-40px 0 -40px 0)}}@keyframes fade{to{opacity:0}}@keyframes gone{to{visibility:hidden}}
+.again .cut{display:none}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;transition:opacity .6s}.read #petals{opacity:.3}
+
+header{position:fixed;z-index:12;inset:0 0 auto;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:26px var(--pad) 12px;transition:background .3s,padding .3s}
+.past header{padding:12px var(--pad) 22px;background:linear-gradient(#0b0709f2,#0b0709d9 60%,#0b070900)}
+header button{white-space:nowrap;min-height:44px;min-width:44px;font-weight:600;font-size:15px;padding:0 10px;filter:drop-shadow(0 0 5px #000)}
+header button:hover{color:var(--lamp)}
+.langs{display:flex}.langs button[aria-pressed=true]{box-shadow:inset 0 -3px var(--hot)}
+html:not(.js) :is(header button,.duel ul i){display:none}
+.ic svg{width:22px;height:22px;display:block;margin:auto}#snd[aria-pressed=true] .off,#still[aria-pressed=false] .pl,#still[aria-pressed=true] .pz{display:none}
+.brand{display:none;flex:none;position:relative;top:4px;margin:-20px 14px -20px -8px;opacity:0;visibility:hidden;translate:0 -12px;transition:opacity .3s,translate .3s,visibility .3s}.brand img{display:block;width:100%;height:auto}.past .brand{opacity:1;visibility:visible;translate:0}
+@media(min-width:860px){.brand{display:block;width:clamp(170px,19vw,290px)}.mini{white-space:nowrap}}
+.mini{margin-right:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 26px 6px 16px;background:var(--red);color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);opacity:0;visibility:hidden;translate:0 -12px;transition:.3s}
+.mini svg{width:18px;height:18px}.past .mini{opacity:1;visibility:visible;translate:0}.mini:hover{background:#ef3d1c}
+
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
+.scene{position:absolute;left:50%;top:50%;width:max(122vw,217svh,1345px);aspect-ratio:16/9;transform:translate(-50%,-57%)}
+.scene .bg,.scene .her{position:absolute;max-width:none}.scene .bg{inset:0;width:100%;height:100%}
+.scene .her{left:26.04%;top:35.19%;width:37.5%;height:auto;filter:drop-shadow(0 0 26px #0b0709cc)}
+.scene h1{position:absolute;left:50%;top:47.5%;width:min(92vw,1560px);transform:translate(-50%,-50%) translate(var(--lx,0),var(--ly,0))}
+.scene h1 img{width:100%;height:auto;filter:drop-shadow(0 6px 34px #000) brightness(1.12)}
+.hero::before{z-index:3;inset:6px;border-width:clamp(60px,6.6vw,104px)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,#0b0709c4 17%,#0b070900 42%),linear-gradient(180deg,#0b0709a8,#0b070900 16%)}
+.hero .row{position:absolute;z-index:2;inset:auto var(--pad) clamp(40px,7vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px}
+.hero .row>p{max-width:31em;font-size:clamp(17px,1.35vw,20px);text-shadow:0 1px 10px #000,0 0 3px #000;text-wrap:pretty}
+.cta{flex:none;display:grid;justify-items:end;gap:10px}
+#pc{color:var(--lamp);max-width:24em;text-align:right}
+.get{display:inline-flex;align-items:center;gap:14px;min-height:66px;padding:12px 56px 12px 30px;background:linear-gradient(100deg,#b81f0a,#e63a17);color:#fff;font:600 clamp(19px,1.7vw,23px)/1.3 var(--text);text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%);position:relative}
+.get::before{content:"";position:absolute;inset:-20% auto -20% -30%;width:22%;background:#fff;opacity:.55;transform:skewX(-24deg);transition:left .5s}
+.get:hover::before{left:125%}.get:hover{background:linear-gradient(100deg,#d42c10,#ff5226)}
+.get:focus-visible{outline:3px solid #fff;outline-offset:-8px}.get svg{width:25px;height:25px;flex:none}
+
+/* the walk: the picture is tied to the scroll once the script has taken over */
+.walk{position:relative}
+.pin{position:relative;overflow:hidden}
+#walk0{width:100%;height:auto;min-height:300px;object-fit:cover}#film{display:none}
+.caps{padding:40px var(--pad);display:grid;gap:40px}
+.cap{display:flex;gap:clamp(16px,2.4vw,36px);align-items:flex-end}.cap p{max-width:31em;margin-top:10px;font-size:clamp(17px,1.4vw,20px)}
+.go,.bar{display:none}
+.live .walk{height:640vh}
+.live .pin{position:sticky;top:0;height:100vh;height:100lvh}
+.live #walk0,.live #film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.live #film{opacity:0;transition:opacity .3s}.live #film.on{opacity:1}
+.live .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0709 0,#0b0709cc 20%,#0b070900 52%),linear-gradient(180deg,var(--bg),#0b070900 18%)}
+.live .caps{position:absolute;z-index:2;inset:0;padding:0}
+.live .cap{position:absolute;left:var(--pad);right:var(--pad);bottom:max(9svh,64px);opacity:0;text-shadow:0 2px 14px #000,0 0 4px #000}
+.live .go{display:block;position:absolute;z-index:2;right:var(--pad);bottom:34px;color:var(--soft);font-size:15px;transition:opacity .3s}
+.live .bar{display:block;position:absolute;z-index:2;left:0;right:0;bottom:0;height:4px;background:#ffffff1f}.bar i{display:block;height:100%;background:var(--hot);transform-origin:0 0;transform:scaleX(0)}
+
+.her2{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.her2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.her2::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,#0b0709cc 22%,#0b070900 60%),linear-gradient(180deg,var(--bg),#0b070900 22%)}
+.her2 .in{position:relative;z-index:1;width:100%;max-width:none;padding:0 var(--pad) clamp(40px,8vh,90px);display:flex;gap:clamp(16px,2.4vw,36px);align-items:flex-end}
+.her2 p{max-width:37em;margin-top:12px;text-shadow:0 1px 10px #000}
+.her2 .tate{color:#fff;text-shadow:0 0 24px #cfe6ff}
+
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nums dt{font:500 clamp(64px,10vw,148px)/1 var(--head);background:linear-gradient(#fff3e4 30%,var(--hot) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums dd{margin-top:8px;color:var(--soft)}
+.duel{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(56px,7vw,104px)}
+.screen{position:relative;padding:clamp(12px,1.7vw,22px)}.screen::after,.hero::before{content:"";position:absolute;inset:0;border:clamp(56px,7vw,96px) solid transparent;border-image:url(web/frame.webp) 150 stretch;pointer-events:none}
+.screen video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.mv{position:relative;display:block;width:100%;text-align:left;padding:16px 4px 18px 20px;border-bottom:1px solid var(--line);line-height:1.5;transition:background .25s}
+.mv b{display:block;font:600 22px/1.4 var(--head);color:var(--soft)}.mv span{color:#b5a59a}
+.mv:hover b{color:#fff}.mv[aria-pressed=true]{background:linear-gradient(90deg,#d42c1052,#d42c1000)}.mv[aria-pressed=true] b{color:#fff}.mv[aria-pressed=true] span{color:var(--ink)}
+.mv i{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:0 0}
+
+.steps{position:relative;overflow-x:clip;background:radial-gradient(120% 90% at 50% 0,#b3210d,#6d0f08 62%,#3b0706)}
+.steps h2{text-align:center}
+.steps ol{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);max-width:1080px;margin:56px auto 0}
+.steps ol::before{content:"";position:absolute;left:50%;top:-14px;width:100vw;height:9px;translate:-50%;background:repeating-linear-gradient(115deg,#d9b780 0 9px,#a87e45 9px 13px);box-shadow:0 5px 9px #0006}
+.steps li{position:relative;background:linear-gradient(#f7ecd6,#e6d3b1);color:#25120d;padding:34px 26px 34px;box-shadow:0 18px 30px #0007;transform-origin:50% -10px;rotate:-1.1deg;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px));padding-bottom:48px}
+.steps li:nth-child(2){rotate:.7deg}.steps li:nth-child(3){rotate:-.4deg}
+.steps li::before{content:"";position:absolute;inset:9px 9px 24px;border:1.5px solid #b3210d66;pointer-events:none}
+.steps .tate{writing-mode:horizontal-tb;display:grid;place-items:center;width:62px;height:62px;margin:0 0 18px;font-size:36px;background:#b3210d;color:#fff3df;border-radius:5px;rotate:-3deg}
+.mv span,.steps p,.cap p{text-wrap:pretty}
+.steps p{margin-top:8px;font-size:16px}
+
+.play{background:var(--bg) linear-gradient(#1c0e10,#0b0709)}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(40px,6vw,92px)}
+.cols h2{font-size:clamp(28px,3.4vw,44px)}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:400}
+thead th{font-weight:600;color:var(--soft)}tbody th{font-weight:600}
+kbd{display:inline-block;white-space:nowrap;font:600 14px/1.3 var(--text);padding:5px 10px 6px;margin:2px 0;border:1px solid var(--gold);border-bottom-width:3px;border-radius:5px;background:linear-gradient(#262231,#14111b);color:#f6e3b4}
+.need{margin-top:22px}.need li{padding:12px 0;border-bottom:1px solid var(--line)}
+
+.end{position:relative;background:var(--bg);overflow:hidden}
+.end>img{width:100%;height:auto;min-height:440px;object-fit:cover;object-position:62% 0}
+.end::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(var(--bg),#0b070900);z-index:1}
+.end .in{position:relative;z-index:1;text-align:center;margin-top:-190px;padding:150px var(--pad) clamp(48px,8vh,90px);max-width:none;background:linear-gradient(#0b070900,#0b0709e0 130px,var(--bg) 190px)}
+.end p{margin:8px 0 24px;text-wrap:balance}.end .meta{margin:20px 0 0}
+footer{padding:32px var(--pad) 48px;font-size:15px;color:var(--soft);text-align:center}
+footer p+p{margin-top:8px}
+
+@media(max-width:900px){
+ .cols,.duel,.steps ol{grid-template-columns:minmax(0,1fr)}.steps ol{max-width:460px}
+ .hero .row{flex-direction:column;align-items:stretch;gap:18px}.cta{justify-items:stretch}.cta .meta,#pc{text-align:left}
+ .hero::after{background:linear-gradient(0deg,var(--bg) 0,#0b0709e0 30%,#0b070900 56%),linear-gradient(180deg,#0b0709a8,#0b070900 16%)}
+ .scene{width:max(122vw,190svh,1180px);transform:translate(-50%,-62%)}
+}
+@media(max-width:760px){
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scene h1{top:35%;width:100vw}
+}
+@media(max-width:380px){header button{font-size:14px;padding:0 7px;min-width:38px}}
+@media(max-width:560px){
+ .get{width:100%;padding-left:22px;padding-right:40px}:lang(ja) .get{font-size:17px;padding-left:18px;padding-right:32px;white-space:nowrap}table{font-size:14px}th,td{padding-right:8px}kbd{font-size:13px;padding:4px 7px 5px}
+ header,.past header{padding-inline:12px;gap:0}.mini{padding:6px 22px 6px 12px}.mini span{font-size:0}.mini span::after{content:"ZIP";font-size:16px}
+ .her2 .tate,.cap .tate{font-size:52px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cut,#petals,#still{display:none}.get::before,.brand,.mini,.mv{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.vesper)document.documentElement.classList.add('again');sessionStorage.vesper=1}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#install" data-t="skip">Skip to content</a>
+<div class="cut" aria-hidden="true"><i></i><i></i><b></b></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="#top"><img src="web/logo-small.webp" width="720" height="192" alt="VESPERFALL"></a>
+<a class="mini" href="https://github.com/queyyz/vesperfall/releases/latest/download/VESPERFALL-windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg><span data-t="get">Download for Windows</span></a>
+<button type="button" class="ic" id="snd" aria-pressed="false" title="Play the music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg><span class="sr" data-t="snd">Play the music</span></button>
+<button type="button" class="ic" id="still" aria-pressed="false" title="Pause motion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pz" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg><span class="sr" data-t="still">Pause motion</span></button>
+<div class="langs"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="th" lang="th" aria-pressed="false">ไทย</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div>
+</header>
+
+<main>
+<section class="hero" id="top">
+<div class="scene"><img class="bg" src="web/hero.jpg" width="1920" height="1080" alt="" fetchpriority="high"><h1><img src="web/logo.webp" width="1800" height="480" alt="VESPERFALL"></h1><img class="her" src="web/shiraha.webp" width="720" height="560" alt=""></div>
+<div class="row"><p data-t="intro">You are a monkey with one plain katana. At the end of a thousand torii gates, a swordswoman keeps the root of the great cherry tree. Go and face her.</p>
+<div class="cta"><a class="get" href="https://github.com/queyyz/vesperfall/releases/latest/download/VESPERFALL-windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg><span data-t="get">Download for Windows</span></a>
+<p class="meta"><span data-t="free">Free</span> · <span class="ver">4.0</span> · zip <span class="size">146 MB</span></p>
+<p class="meta" id="pc" data-t="pc" hidden>This game runs on Windows. Open this page on your PC to play.</p></div></div>
+</section>
+
+<section class="walk" id="walk"><div class="pin">
+<img id="walk0" src="web/walk.jpg" width="1920" height="1050" alt="" loading="lazy"><video id="film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<div class="caps">
+<div class="cap" data-at=".00,.20"><span class="tate" lang="ja" aria-hidden="true">参道</span><div><h2 data-t="w">A long walk under the cherry trees</h2><p data-t="wall">A thousand torii gates, one shrine, and her.</p></div></div>
+<div class="cap" data-at=".27,.48"><span class="tate" lang="ja" aria-hidden="true">桜</span><div><h2 data-t="w2">Nothing stands in your way</h2><p data-t="w2p">No enemies, no traps, nothing to pick up. Walk, and look at the blossom.</p></div></div>
+<div class="cap" data-at=".59,.75"><span class="tate" lang="ja" aria-hidden="true">社</span><div><h2 data-t="w3">Light the lantern first</h2><p data-t="w3p">The shrine before the cave is the only save point. However often you fall, you start again here.</p></div></div>
+<div class="cap" data-at=".82,1.1"><span class="tate" lang="ja" aria-hidden="true">洞</span><div><h2 data-t="w4">Under the root</h2><p data-t="w4p">Still water, lanterns, red spider lilies. She waits in the middle.</p></div></div>
+</div>
+<p class="go" data-t="more">Scroll down to start walking</p>
+<div class="bar" aria-hidden="true"><i></i></div>
+</div></section>
+
+<section class="her2">
+<video class="loop" muted loop playsinline preload="none" poster="web/rise.jpg" data-src="web/rise.mp4" aria-hidden="true" tabindex="-1"></video>
+<div class="in"><span class="tate" lang="ja" aria-hidden="true">白刃</span><div><h2 data-t="d">Shiraha, Keeper of the Root</h2>
+<p data-t="dp">She holds her cuts back to catch an early dodge. In the second phase her blade burns white, her cuts open again in the air, and she heals. A fully charged heavy attack makes that healing much weaker.</p></div></div>
+</section>
+
+<section class="band fight"><div class="in">
+<dl class="nums">
+<div><dt>1</dt><dd data-t="n1">boss, and nothing else</dd></div>
+<div><dt>2</dt><dd data-t="n2">phases, one sword</dd></div>
+<div><dt>5</dt><dd data-t="n3">healing flasks for you</dd></div>
+<div><dt>30</dt><dd data-t="n4">minutes or so, if you last</dd></div>
+</dl>
+<div class="duel"><div class="screen"><video id="mv" muted playsinline preload="none" poster="web/parry.jpg" aria-hidden="true" tabindex="-1"></video></div>
+<ul>
+<li><button type="button" class="mv" disabled data-v="parry" aria-pressed="true"><b data-t="m1">Parry</b><span data-t="m1p">You cannot hold a block. Meet the blow at the right moment, then answer it.</span><i></i></button></li>
+<li><button type="button" class="mv" disabled data-v="heavy" aria-pressed="false"><b data-t="m2">Charged heavy attack</b><span data-t="m2p">Slow but strong. Land it fully charged while she heals and she gets back far less.</span><i></i></button></li>
+<li><button type="button" class="mv" disabled data-v="moon" aria-pressed="false"><b data-t="m3">Moon Splitter</b><span data-t="m3p">Jump, then use your skill in the air.</span><i></i></button></li>
+<li><button type="button" class="mv" disabled data-v="heal" aria-pressed="false"><b data-t="m4">The White Edge</b><span data-t="m4p">In the second phase she can heal up to five times.</span><i></i></button></li>
+</ul></div>
+</div></section>
+
+<section class="band steps" id="install"><div class="in">
+<h2 data-t="s0">Playing in three steps</h2>
+<ol>
+<li><span class="tate" lang="ja" aria-hidden="true">一</span><h3 data-t="s1">Unzip the file</h3><p data-t="s1p">Right-click VESPERFALL-windows.zip and choose Extract All. Do not start the game from inside the zip.</p></li>
+<li><span class="tate" lang="ja" aria-hidden="true">二</span><h3 data-t="s2">Run VESPERFALL.exe</h3><p data-t="s2p">There is nothing to install. The game is not code-signed, so Windows may show a warning: if the file came from this page, choose More info, then Run anyway.</p></li>
+<li><span class="tate" lang="ja" aria-hidden="true">三</span><h3 data-t="s3">Set the graphics first</h3><p data-t="s3p">On a laptop or an older graphics card, open Settings on the title screen and choose Low before you start.</p></li>
+</ol>
+</div></section>
+
+<section class="band play"><div class="in cols">
+<div><h2 data-t="c">Controls</h2>
+<table id="keys">
+<thead><tr><th data-t="c0">Action</th><th data-t="ck">Keyboard and mouse</th><th data-t="cp">Gamepad</th></tr></thead>
+<tbody>
+<tr><th data-t="c1">Move / camera</th><td data-t="k1">WASD / mouse</td><td data-t="p1">Left / right stick</td></tr>
+<tr><th data-t="c2">Dodge</th><td data-t="k2">Tap Space</td><td data-t="p2">Tap B</td></tr>
+<tr><th data-t="c3">Sprint</th><td data-t="k3">Hold Space</td><td data-t="p3">Hold B</td></tr>
+<tr><th data-t="c4">Jump</th><td>F</td><td>A</td></tr>
+<tr><th data-t="c5">Attack</th><td data-t="k5">Left click</td><td>RB</td></tr>
+<tr><th data-t="c6">Heavy (hold to charge)</th><td data-t="k6">Shift + left click</td><td>RT</td></tr>
+<tr><th data-t="c7">Parry</th><td data-t="k7">Right click</td><td>LB</td></tr>
+<tr><th data-t="c8">Skill</th><td data-t="k8">Shift + right click</td><td>LT</td></tr>
+<tr><th data-t="c9">Lock on</th><td>Q</td><td>R3</td></tr>
+<tr><th data-t="c10">Heal / interact</th><td>R / E</td><td>X / Y</td></tr>
+<tr><th data-t="c11">Menu</th><td>Esc</td><td>Start</td></tr>
+</tbody></table></div>
+<div><h2 data-t="r">What you need</h2>
+<ul class="need">
+<li data-t="r1">64-bit Windows</li>
+<li data-t="r2">A graphics card with DirectX 11 or 12. Tested on one laptop so far, with an RTX 4050.</li>
+<li data-t="r3">Text and subtitles in Thai, English and Japanese, with a Japanese voice</li>
+<li data-t="r4">Graphics settings: Low, Medium, High or your own</li>
+</ul></div>
+</div></section>
+
+<section class="end">
+<img src="web/room.jpg" width="1920" height="890" alt="" loading="lazy">
+<div class="in"><h2 data-t="e">Put the cartridge in</h2>
+<p data-t="ep">The old TV is on and the lilies are in the vase.</p>
+<a class="get" href="https://github.com/queyyz/vesperfall/releases/latest/download/VESPERFALL-windows.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg><span data-t="get">Download for Windows</span></a>
+<p class="meta"><a href="https://github.com/queyyz/vesperfall/releases/latest" data-t="notes">Release notes and checksum</a> · <a href="https://github.com/queyyz/vesperfall/issues" data-t="bug">Report a bug</a> · <a href="https://github.com/queyyz/vesperfall">GitHub</a></p></div>
+</section>
+</main>
+
+<footer><div class="in">
+<p><span data-t="by">Made by</span> <a href="https://github.com/queyyz">queyyz</a>. <span data-t="ai">Code written by Claude Code and reviewed by OpenAI Codex.</span></p>
+<p><span data-t="model">Boss model based on</span> <a href="https://sketchfab.com/3d-models/shirovana-the-pale-ronin-666bc975a87644fab6e2feb9b2d5cc88">SHIROVANA // The Pale Ronin</a> (<a href="https://sketchfab.com/Atahan3D">6</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>). <span data-t="voice">Voice:</span> COEIROINK:アンジーさん. <a href="https://github.com/queyyz/vesperfall/blob/main/CREDITS.md" data-t="all">All credits</a></p>
+</div></footer>
+
+<script>
+{
+const T={
+th:{wall:'โทริอิพันซุ้ม ศาลเจ้าหนึ่งแห่ง และเธอ',w2:'ไม่มีอะไรขวางทาง',w2p:'ไม่มีมอนสเตอร์ ไม่มีกับดัก ไม่มีของให้เก็บ เดินดูซากุระไปได้เลย',w3:'จุดโคมก่อนเข้าไป',w3p:'ศาลเจ้าหน้าถ้ำเป็นจุดเซฟแห่งเดียว แพ้กี่ครั้งก็กลับมาเริ่มที่นี่',w4:'ใต้รากซากุระ',w4p:'น้ำนิ่ง โคมไฟ ดงฮิกันบานะ เธอรออยู่ตรงกลาง',snd:'เปิดเพลง',still:'หยุดภาพเคลื่อนไหว',skip:'ข้ามไปที่เนื้อหา',more:'เลื่อนลงเพื่อเริ่มเดิน',intro:'คุณคือลิงถือคาตานะบ้าน ๆ หนึ่งเล่ม สุดทางพันโทริอิมีนักดาบหญิงเฝ้ารากซากุระยักษ์อยู่ ไปดวลกับเธอซะ',get:'โหลดเกมสำหรับ Windows',free:'เล่นฟรี',pc:'เกมนี้เล่นได้บน Windows เท่านั้น เปิดหน้านี้ในคอมเพื่อโหลดไปเล่น',
+s0:'โหลดแล้วเล่นได้ใน 3 ขั้น',s1:'แตกไฟล์ zip',s1p:'คลิกขวาที่ VESPERFALL-windows.zip แล้วเลือก Extract All (แยกทั้งหมด) อย่าเปิดเกมจากใน zip โดยตรง',s2:'เปิด VESPERFALL.exe',s2p:'ไม่ต้องติดตั้ง ตัวเกมไม่ได้เซ็นใบรับรอง Windows อาจขึ้นเตือน ถ้าโหลดมาจากหน้านี้ให้กด More info (ข้อมูลเพิ่มเติม) แล้วกด Run anyway',s3:'ตั้งค่าภาพก่อนเริ่ม',s3p:'ถ้าเล่นบนโน้ตบุ๊กหรือการ์ดจอรุ่นเก่า เข้าตั้งค่าที่หน้าแรกแล้วเลือก Low ก่อน',
+w:'ทางเดินยาวใต้ต้นซากุระ',wp:'ระหว่างทางไม่มีมอนสเตอร์ ไม่มีกับดัก ไม่มีของให้เก็บ มีแค่ทางเดิน ศาลเจ้าให้พักหนึ่งแห่ง กับสิ่งที่รออยู่ข้างหลัง',
+d:'ชิราฮะ ผู้เฝ้ารากซากุระ',dp:'เธอชอบหน่วงดาบดักคนกลิ้งเร็ว พอเข้าเฟสสองคมดาบจะสว่างเป็นสีขาว รอยฟันเปิดซ้ำกลางอากาศ และเธอฮิลตัวเองได้ ต้องชาร์จฟันหนักให้เต็มแล้วตีให้โดน เลือดจะฟื้นน้อยลง',
+n1:'บอสตัวเดียว ไม่มีอย่างอื่น',n2:'เฟส ดาบเล่มเดียว',n3:'ขวดฮิลที่คุณมี',n4:'นาทีโดยประมาณ ถ้ารอดถึงตอนนั้น',
+m1:'ปัดดาบ',m1p:'ตั้งดาบกันค้างไว้ไม่ได้ ต้องปัดให้ตรงจังหวะแล้วสวนกลับ',m2:'ชาร์จฟันหนัก',m2p:'ช้าแต่แรง ถ้าชาร์จเต็มแล้วตีโดนตอนเธอฮิล เลือดจะฟื้นน้อยลงมาก',m3:'ผ่าจันทร์',m3p:'กระโดดแล้วใช้สกิลกลางอากาศ',m4:'คมดาบสีขาว',m4p:'ในเฟสสองเธอฮิลตัวเองได้สูงสุด 5 ครั้ง',
+c:'ปุ่มควบคุม',c0:'การกระทำ',ck:'คีย์บอร์ดและเมาส์',cp:'จอย',c1:'เดิน / กล้อง',k1:'WASD / เมาส์',p1:'สติกซ้าย / ขวา',c2:'กลิ้งหลบ',k2:'แตะ Space',p2:'แตะ B',c3:'วิ่ง',k3:'Space ค้าง',p3:'B ค้าง',c4:'กระโดด',c5:'ฟัน',k5:'คลิกซ้าย',c6:'ฟันหนัก (ค้างเพื่อชาร์จ)',k6:'Shift + คลิกซ้าย',c7:'ปัดดาบ',k7:'คลิกขวา',c8:'สกิล',k8:'Shift + คลิกขวา',c9:'ล็อกเป้า',c10:'ฮิล / ใช้งาน',c11:'เมนู',
+r:'สเปกที่ต้องมี',r1:'Windows 64 บิต',r2:'การ์ดจอที่รองรับ DirectX 11 หรือ 12 ตอนนี้ทดสอบบนโน้ตบุ๊กเครื่องเดียว (RTX 4050)',r3:'ข้อความและซับภาษาไทย อังกฤษ ญี่ปุ่น เสียงพากย์ญี่ปุ่น',r4:'ปรับภาพได้ทั้ง Low, Medium, High และปรับเอง',
+e:'เสียบตลับแล้วเริ่มเลย',ep:'ทีวีเก่าเปิดรออยู่ ดอกฮิกันบานะก็ปักแจกันไว้แล้ว',notes:'รายละเอียดเวอร์ชันและ checksum',bug:'แจ้งบั๊ก',by:'ทำโดย',ai:'Claude Code เขียนโค้ด และ OpenAI Codex รีวิวโค้ด',model:'โมเดลบอสดัดแปลงจาก',voice:'เสียงพากย์:',all:'เครดิตทั้งหมด'},
+ja:{wall:'千の鳥居、一つの社、そして彼女。',w2:'行く手を阻むものはない',w2p:'敵も罠も拾う物もありません。桜を眺めながら進んでください。',w3:'灯をともして',w3p:'洞の前の社が、ただ一つのセーブ地点。何度敗れても、ここから始まります。',w4:'桜の根の下',w4p:'静かな水面、灯籠の明かり、彼岸花。その真ん中で彼女が待つ。',snd:'音楽を流す',still:'動きを止める',skip:'本文へ移動',more:'下へスクロールして歩き出す',intro:'あなたは、飾り気のない刀を一本だけ持った猿。千本鳥居の果てで、大桜の根を守る女剣士が待っている。',get:'Windows版をダウンロード',free:'無料',pc:'このゲームはWindows専用です。PCでこのページを開いてください。',
+s0:'三つの手順で遊べます',s1:'zipを展開する',s1p:'VESPERFALL-windows.zip を右クリックして「すべて展開」を選びます。zipの中から直接起動しないでください。',s2:'VESPERFALL.exe を実行する',s2p:'インストールは不要です。コード署名がないため警告が出ることがあります。このページから入手したファイルなら、「詳細情報」、「実行」の順に選んでください。',s3:'先に画質を設定する',s3p:'ノートPCや古いグラフィックカードでは、タイトル画面の設定で Low を選んでから始めてください。',
+w:'桜の下の長い参道',wp:'道中に敵も罠も拾う物もありません。あるのは参道と、休むための社が一つ。そして、その奥で待つもの。',
+d:'根の守り手 シラハ',dp:'こちらの回避を誘ってから斬りかかってきます。第二形態では刃が白く輝き、斬撃が宙で再び開き、自らの傷も癒します。最大まで溜めた強攻撃を当てれば、回復を抑えられます。',
+n1:'人のボス。ほかの敵はなし',n2:'つの形態、刀は一本',n3:'回分の回復薬',n4:'分ほど。生き残れれば',
+m1:'弾き',m1p:'構え続けて防ぐことはできません。攻撃に合わせて弾き、反撃します。',m2:'溜め強攻撃',m2p:'遅いが重い一撃。最大まで溜めて回復中に当てると、回復量が大きく減ります。',m3:'月断ち',m3p:'跳んで、空中で技を使います。',m4:'白き刃',m4p:'第二形態では最大5回まで傷を癒します。',
+c:'操作方法',c0:'動作',ck:'キーボードとマウス',cp:'ゲームパッド',c1:'移動 / カメラ',k1:'WASD / マウス',p1:'左 / 右スティック',c2:'回避',k2:'Space を短く押す',p2:'B を短く押す',c3:'走る',k3:'Space 長押し',p3:'B 長押し',c4:'ジャンプ',c5:'攻撃',k5:'左クリック',c6:'強攻撃(長押しで溜め)',k6:'Shift + 左クリック',c7:'弾き',k7:'右クリック',c8:'技',k8:'Shift + 右クリック',c9:'ロックオン',c10:'回復 / 調べる',c11:'メニュー',
+r:'動作環境',r1:'64ビット版 Windows',r2:'DirectX 11 または 12 対応のグラフィックカード。動作確認は今のところノートPC一台(RTX 4050)のみです。',r3:'文字と字幕は日本語、英語、タイ語。声は日本語',r4:'画質は Low、Medium、High、または個別に調整',
+e:'カートリッジを差し込もう',ep:'古いテレビはついている。花瓶には彼岸花。',notes:'リリースノートとチェックサム',bug:'不具合を報告',by:'制作:',ai:'コードは Claude Code が書き、OpenAI Codex がレビューしました。',model:'ボスモデルの原作:',voice:'声:',all:'すべてのクレジット'}};
+const root=document.documentElement,$=q=>document.querySelector(q),all=[...document.querySelectorAll('[data-t]')],btns=[...document.querySelectorAll('[data-lang]')],keys=[...document.querySelectorAll('#keys td')];
+T.en={};for(const e of all)T.en[e.dataset.t]=e.textContent;
+const store={get(){try{return localStorage.getItem('vesperfall.lang')}catch{return null}},set(v){try{localStorage.setItem('vesperfall.lang',v)}catch{}}};
+/* "Shift + left click" becomes two key caps */
+function caps(td){const parts=td.textContent.split(/( \+ | \/ )/);td.textContent='';for(const p of parts){if(/^ [+/] $/.test(p))td.append(p);else{const k=document.createElement('kbd');k.textContent=p;td.append(k)}}}
+let jp=false;
+function lang(l){
+ if(l==='ja'&&!jp){jp=true;const c=document.createElement('link');c.rel='stylesheet';c.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Shippori+Mincho:wght@500;600;700&display=swap';document.head.append(c)}
+ root.lang=l;for(const e of all)e.textContent=T[l][e.dataset.t]??T.en[e.dataset.t];for(const k of keys)caps(k);
+ for(const b of btns)b.setAttribute('aria-pressed',b.dataset.lang===l);for(const b of document.querySelectorAll('.ic'))b.title=b.querySelector('.sr').textContent;
+}
+const ok=l=>Object.hasOwn(T,l)?l:null;
+lang(ok(new URLSearchParams(location.search).get('lang'))||ok(store.get())||ok((navigator.language||'').slice(0,2).toLowerCase())||'en');
+for(const b of btns)b.onclick=()=>{const l=b.dataset.lang;lang(l);store.set(l);const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u)};
+$('#pc').hidden=/Windows NT/.test(navigator.userAgent);
+fetch('https://api.github.com/repos/queyyz/vesperfall/releases/latest').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const a=d.assets?.find(x=>x.name==='VESPERFALL-windows.zip');if(!a){for(const g of document.querySelectorAll('.get,.mini'))g.href='https://github.com/queyyz/vesperfall/releases/latest';return}
+ $('.ver').textContent=String(d.tag_name).replace(/^v/,'').replace(/^(\d+\.\d+)\.0$/,'$1');$('.size').textContent=Math.round(a.size/1048576)+' MB'}).catch(()=>{});
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=!!navigator.connection?.saveData,up=matchMedia('(max-aspect-ratio:4/5)');
+let still=false;const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+/* the walk: one short film, moved by the scroll. A light copy comes first, then wide screens change to the sharp one behind it */
+const walk=$('#walk'),fill=$('.bar i'),go=$('.go'),steps=[...document.querySelectorAll('.cap')].map(e=>({e,r:e.dataset.at.split(',').map(Number)}));
+let film=$('#film'),want=0,now=0,turn=0,net=null;
+const on=(v,n)=>new Promise((ok,no)=>{const t=setTimeout(no,12000);v.addEventListener(n,()=>{clearTimeout(t);ok()},{once:true});v.addEventListener('error',no,{once:true})});
+/* fetches a film, shows it over the last one, and tells how fast it came in bytes a second */
+async function put(u,k){
+ const t=performance.now(),r=await fetch(u,{signal:net.signal});if(!r.ok)throw 0;const b=await r.blob(),speed=b.size/(performance.now()-t)*1000;if(k!==turn)return 0;
+ const v=film.cloneNode(),url=URL.createObjectURL(b),drop=()=>{v.removeAttribute('src');v.load();v.remove();URL.revokeObjectURL(url)};v.className='';v.muted=true;v.preload='auto';
+ try{const ready=on(v,'loadeddata');v.src=url;film.after(v);v.play().catch(()=>{});await ready;v.pause();const there=on(v,'seeked');v.currentTime=Math.max(.01,now*v.duration-.05);await there}catch(e){drop();throw e}
+ if(k!==turn){drop();return 0}
+ const o=film;film=v;v.classList.add('on');setTimeout(()=>{o.remove();if(o.src)URL.revokeObjectURL(o.src)},700);return speed;
+}
+async function load(){
+ net?.abort();net=new AbortController();const k=++turn;let speed;try{speed=await put(up.matches?'web/walk-tall.mp4':'web/walk.mp4',k)}catch{if(k===turn)plain();return}
+ /* the sharp one is 21 MB: only for large screens that would have it in about fifteen seconds */
+ if(k===turn&&speed>1.4e6&&!up.matches&&innerHeight>560&&innerWidth*devicePixelRatio>1400)put('web/walk-hd.mp4',k).catch(()=>{});
+}
+/* without the film the walk is a picture with its texts under it */
+function plain(){up.removeEventListener('change',load);root.classList.remove('live');for(const{e}of steps)e.style.opacity=e.style.transform='';if(film.src){URL.revokeObjectURL(film.src);film.removeAttribute('src');film.load()}film.classList.remove('on')}
+if(!calm&&!save){root.classList.add('live');up.addEventListener('change',load);load()}
+const pin=$('.pin');
+let px=0,py=0,hx=0,hy=0;const scene=$('.scene'),fight=$('.fight');
+if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
+function frame(){
+ requestAnimationFrame(frame);const y=scrollY,h=innerHeight;root.classList.toggle('past',y>h*.7);root.classList.toggle('read',fight.getBoundingClientRect().top<h*.6);
+ if(calm)return;
+ if(y<h*1.2){const k=still?0:1;hx+=(px*k-hx)*.06;hy+=(py*k-hy)*.06;scene.style.setProperty('--lx',(-hx*34).toFixed(1)+'px');scene.style.setProperty('--ly',(-hy*16-y*.16).toFixed(1)+'px')}
+ const b=walk.getBoundingClientRect();if(b.top<h&&b.bottom>0&&root.classList.contains('live')){
+  want=clamp(-b.top/(b.height-pin.offsetHeight),0,1);now+=(want-now)*(still?1:.16);if(Math.abs(want-now)<.0004)now=want;fill.style.transform=`scaleX(${want})`;go.style.opacity=want<.03?1:0;
+  for(const{e,r}of steps){const o=clamp(Math.min((want-r[0])/.03+(r[0]?0:1),(r[1]-want)/.03),0,1);e.style.opacity=o;e.style.transform=`translateY(${((1-o)*22).toFixed(1)}px)`}
+  if(film.duration&&!film.seeking){const t=Math.min(now*film.duration,film.duration-.04);if(Math.abs(film.currentTime-t)>.02)film.currentTime=t}
+ }
+}
+requestAnimationFrame(frame);
+
+/* clips play only while they are on the screen */
+const seen=new Set(),mv=$('#mv'),tabs=[...document.querySelectorAll('.mv')];let tab=0;
+const run=()=>{for(const v of [$('.loop'),mv]){if(seen.has(v)&&!still&&!calm&&!save){if(!v.src)v.src=v===mv?`web/${tabs[tab].dataset.v}.mp4`:v.dataset.src;v.play().catch(()=>{})}else v.pause()}};
+{const o=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);run()},{threshold:.2});o.observe($('.loop'));o.observe(mv)}
+function show(i){tabs[tab].querySelector('i').style.transform='';tab=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const n=tabs[i].dataset.v;mv.poster=`web/${n}.jpg`;if(calm||save){mv.removeAttribute('src');mv.load();return}mv.src=`web/${n}.mp4`;run()}
+tabs.forEach((b,i)=>{b.disabled=false;b.onclick=()=>show(i)});
+mv.addEventListener('ended',()=>show((tab+1)%tabs.length));
+mv.addEventListener('timeupdate',()=>{if(mv.duration)tabs[tab].querySelector('i').style.transform=`scaleX(${mv.currentTime/mv.duration})`});
+
+/* petals */
+const cv=$('#petals'),g=cv.getContext('2d');let W=0,H=0,ps=[],last=0;
+if(!calm){
+ const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+ const born=top=>({x:Math.random()*(W+300),y:top?-20:Math.random()*H,z:.45+Math.random()**2*1.5,a:Math.random()*6.3,s:.6+Math.random()*1.4,f:Math.random()*6.3});
+ ps=Array.from({length:W<700?16:34},()=>born(false));
+ const draw=t=>{requestAnimationFrame(draw);if(still||document.hidden){if(last){g.clearRect(0,0,W,H);last=0}return}const dt=Math.min(.05,(t-(last||t))/1000);last=t;g.clearRect(0,0,W,H);
+  for(let i=0;i<ps.length;i++){const p=ps[i];p.y+=(26+34*p.z)*dt;p.x-=(16+22*p.z+Math.sin(t/900+p.f)*20)*dt;p.a+=p.s*dt;if(p.y>H+20||p.x<-30){ps[i]=born(true);continue}
+   const r=5.5*p.z;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(1,.35+.65*Math.abs(Math.sin(t/700*p.s+p.f)));g.globalAlpha=.85;g.fillStyle=i%5?'#fbe3e6':'#ff8f7c';g.beginPath();g.moveTo(0,-r);g.bezierCurveTo(r,-r*.8,r*.8,r*.7,0,r);g.bezierCurveTo(-r*.8,r*.7,-r,-r*.8,0,-r);g.fill();g.restore()}};requestAnimationFrame(draw);
+}
+$('#still').onclick=e=>{still=!still;e.currentTarget.setAttribute('aria-pressed',still);run()};
+
+/* the game's own title music, only when asked for */
+let song;$('#snd').onclick=e=>{const b=e.currentTarget;if(!song){song=new Audio('web/title.mp3');song.loop=true;song.volume=.55;song.onplay=()=>b.setAttribute('aria-pressed',true);song.onpause=song.onerror=()=>{if(!document.hidden)b.setAttribute('aria-pressed',false)}}const on=song.paused;if(on)song.play().catch(()=>b.setAttribute('aria-pressed',false));else{song.pause();b.setAttribute('aria-pressed',false)}};
+document.addEventListener('visibilitychange',()=>{if(song&&$('#snd').getAttribute('aria-pressed')==='true')document.hidden?song.pause():song.play().catch(()=>$('#snd').setAttribute('aria-pressed',false))});
+}
+</script>
+</body>
+</html>
