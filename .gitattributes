@@ -1,0 +1,3 @@
+# The game is written in C#. Its source is kept in a private repository,
+# so the download page stands in for it in the GitHub language bar.
+docs/index.html linguist-documentation=false linguist-detectable linguist-language=csharp

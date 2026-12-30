@@ -1,6 +1,7 @@
 # This repository is public. Nothing of the game project belongs here.
 *
 !/.gitignore
+!/.gitattributes
 !/README*.md
 !/CREDITS.md
 !/licenses/
